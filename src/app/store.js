@@ -13,7 +13,8 @@ import storage from "redux-persist/lib/storage";
 
 import registrationReducer from "../features/registration/slice";
 import loginisationReducer from "../features/loginisation/slice";
-import { logoutReducer } from "../features/logout/slice";// ← новий імпорт
+import { logoutReducer } from "../features/logout/slice";
+import resetPasswordReducer from "../features/resetPassword/slice";// ← новий імпорт
 
 // Persist для реєстрації
 const persistRegistrationConfig = {
@@ -44,7 +45,8 @@ export const store = configureStore({
   reducer: {
     registration: persistedRegistrationReducer,
     loginisation: persistedLoginisationReducer,
-    logout: logoutReducer, // ← додано
+    logout: logoutReducer,
+    resetPassword: resetPasswordReducer, // ← додано
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

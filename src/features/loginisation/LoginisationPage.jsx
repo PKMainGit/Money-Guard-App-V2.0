@@ -1,4 +1,5 @@
-import { Container, Typography, Paper } from "@mui/material";
+import { Container, Typography, Paper, Link as MuiLink } from "@mui/material";
+import { Link } from "react-router-dom";
 import LoginForm from "./components/LoginisationForm";
 
 export default function LoginisationPage() {
@@ -16,6 +17,16 @@ export default function LoginisationPage() {
           Sign In
         </Typography>
         <LoginForm />
+        <Typography variant="body2" className="mt-4 text-center">
+          <MuiLink
+            component={Link}
+            to="/forgot-password"
+            underline="hover"
+            className="text-blue-600"
+          >
+            Forgot password?
+          </MuiLink>
+        </Typography>
       </Paper>
     </Container>
   );
