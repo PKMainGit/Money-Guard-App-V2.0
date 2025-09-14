@@ -1,16 +1,15 @@
 import { TextField, Button, Box } from "@mui/material";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { registerThunk } from "../operations";
 import { selectIsLoading, selectError } from "../selectors";
 import toast from "react-hot-toast";
 
 export default function RegisterForm() {
-	const dispatch = useDispatch();
-	const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  // ✅ використовуємо готові селектори
   const isLoading = useSelector(selectIsLoading);
   const error = useSelector(selectError);
 
@@ -25,7 +24,7 @@ export default function RegisterForm() {
       .unwrap()
       .then(() => {
         toast.success("Registration successful");
-        navigate("/dashboard"); // ← редірект
+        navigate("/dashboard");
       })
       .catch((e) => toast.error(e));
   };
@@ -85,6 +84,17 @@ export default function RegisterForm() {
         className="mt-2"
       >
         {isLoading ? "Registering…" : "Register"}
+      </Button>
+
+      {/* ✅ Нова кнопка для переходу на логін */}
+      <Button
+        component={Link}
+        to="/login"
+        variant="text"
+        color="secondary"
+        className="mt-1"
+      >
+        Already have an account? Sign In
       </Button>
     </Box>
   );

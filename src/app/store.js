@@ -12,22 +12,37 @@ import {
 import storage from "redux-persist/lib/storage";
 
 import registrationReducer from "../features/registration/slice";
+import loginisationReducer from "../features/loginisation/slice"; // ← новий імпорт
 
-const persistConfig = {
+// Persist для реєстрації
+const persistRegistrationConfig = {
   key: "registration",
   version: 1,
   storage,
-  whitelist: ["user", "accessToken"], // що саме зберігати
+  whitelist: ["user", "accessToken"],
+};
+
+// Persist для логіну
+const persistLoginConfig = {
+  key: "loginisation",
+  version: 1,
+  storage,
+  whitelist: ["user", "token"], // збережи те, що потрібно з loginisationSlice
 };
 
 const persistedRegistrationReducer = persistReducer(
-  persistConfig,
+  persistRegistrationConfig,
   registrationReducer
+);
+const persistedLoginisationReducer = persistReducer(
+  persistLoginConfig,
+  loginisationReducer
 );
 
 export const store = configureStore({
   reducer: {
     registration: persistedRegistrationReducer,
+    loginisation: persistedLoginisationReducer, // ← додано
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
