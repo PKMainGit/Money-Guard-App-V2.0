@@ -7,7 +7,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
-      <Route path="/login" element={<LoginisationPage />} />
+			<Route path="/login" element={<LoginisationPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/dashboard" element={<PAGE />} />
     </Routes>

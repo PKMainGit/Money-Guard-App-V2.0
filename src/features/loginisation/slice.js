@@ -11,7 +11,9 @@ const initialState = {
 const loginisationSlice = createSlice({
   name: "loginisation",
   initialState,
-  reducers: {},
+  reducers: {
+    clearLoginisation: () => initialState,
+  },
   extraReducers: (builder) =>
     builder
       .addCase(loginThunk.pending, (state) => {
@@ -19,8 +21,9 @@ const loginisationSlice = createSlice({
         state.error = null;
       })
       .addCase(loginThunk.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.user = action.payload.user;
+				state.isLoading = false;
+				const { id, name } = action.payload.user;
+        state.user = { id, name };
         state.token = action.payload.token;
       })
       .addCase(loginThunk.rejected, (state, action) => {
@@ -29,4 +32,5 @@ const loginisationSlice = createSlice({
       }),
 });
 
+export const { clearLoginisation } = loginisationSlice.actions;
 export default loginisationSlice.reducer;

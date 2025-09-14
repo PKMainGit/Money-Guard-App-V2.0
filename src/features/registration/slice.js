@@ -11,7 +11,9 @@ const initialState = {
 const registrationSlice = createSlice({
   name: "registration",
   initialState,
-  reducers: {}, // тут немає ручних редʼюсерів
+  reducers: {
+    clearRegistration: () => initialState,
+  }, // тут немає ручних редʼюсерів
   extraReducers: (builder) => {
     builder
       .addCase(registerThunk.pending, (state) => {
@@ -20,7 +22,8 @@ const registrationSlice = createSlice({
       })
       .addCase(registerThunk.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.user = action.payload.user;
+        const { id, name } = action.payload.user;
+        state.user = { id, name };
         state.accessToken = action.payload.accessToken;
       })
       .addCase(registerThunk.rejected, (state, action) => {
@@ -30,4 +33,5 @@ const registrationSlice = createSlice({
   },
 });
 
+export const { clearRegistration } = registrationSlice.actions;
 export default registrationSlice.reducer;

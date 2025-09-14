@@ -1,4 +1,4 @@
-import { Container, Typography, Paper } from "@mui/material";
+import { Container} from "@mui/material";
 import HelloWorld from "./components/HelloWorld";
 
 export default function RegisterPage() {
