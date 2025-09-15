@@ -33,8 +33,6 @@ export const armSessionTimers = () => (dispatch) => {
       // передаємо сам thunk, без першого dispatch
       onLogout: logoutThunk,
       onWarning: showSessionWarning,
-    },
-    5 * 60_000,
-    3 * 60_000
+    }
   );
 };

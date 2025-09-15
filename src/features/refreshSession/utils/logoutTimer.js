@@ -8,7 +8,7 @@ let warningTimerId = null;
 export const startLogoutTimer = (
   dispatch,
   { onLogout, onWarning },
-  delay = 5 * 60_000,
+  delay = 30 * 60_000,
   warningOffset = 3 * 60_000
 ) => {
   clearLogoutTimer();

@@ -10,6 +10,7 @@ import {
 import { hideSessionWarning } from "../slice";
 import { armSessionTimers, refreshAccessTokenThunk } from "../operations";
 import { selectSessionWarning, selectIsRefreshing } from "../selectors";
+import { setLoginisationToken } from "../../loginisation/slice";
 
 export default function SessionExtendModal() {
   const dispatch = useDispatch();
@@ -19,11 +20,13 @@ export default function SessionExtendModal() {
 
   const handleExtend = async () => {
     try {
-			const res = await dispatch(refreshAccessTokenThunk()).unwrap();
-			console.log("Refresh OK", res);
-      dispatch(armSessionTimers());
-		} catch (err) {
-			console.log("Refresh ERR", err);
+			await dispatch(refreshAccessTokenThunk())
+        .unwrap()
+        .then((newToken) => {
+          dispatch(setLoginisationToken(newToken)); // 🔑 оновлюємо loginisation
+          dispatch(armSessionTimers());
+        });
+		} catch {
       // якщо провал — logoutThunk спрацює у санці
     }
   };
@@ -38,7 +41,7 @@ export default function SessionExtendModal() {
         Сесія скоро завершиться
       </DialogTitle>
       <DialogContent className="text-sm text-gray-600">
-        Ваша сесія спливе за ~3 хвилини. Продовжити?
+        Ваша сесія спливе за 3 хвилини. Продовжити?
       </DialogContent>
       <DialogActions className="p-4">
         <Button

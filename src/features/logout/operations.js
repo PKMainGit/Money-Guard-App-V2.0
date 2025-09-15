@@ -6,7 +6,7 @@ import Cookies from "js-cookie";
 // очищення інших слайсів
 import { clearRegistration } from "../registration/slice";
 import { clearLoginisation } from "../loginisation/slice";
-import { resetSession } from "../refreshSession/slice";
+import { resetSession, disableAutoRefresh } from "../refreshSession/slice";
 import { clearLogoutTimer } from "../refreshSession/utils/logoutTimer";
 
 export const logoutThunk = createAsyncThunk(
@@ -26,7 +26,9 @@ export const logoutThunk = createAsyncThunk(
 
       // 4. (опційно) видалити додаткові куки, якщо вони є
       Cookies.remove("refreshToken");
-      Cookies.remove("sessionID");
+			Cookies.remove("sessionID");
+			
+			dispatch(disableAutoRefresh());
 
       navigate("/login", { replace: true });
       return true;

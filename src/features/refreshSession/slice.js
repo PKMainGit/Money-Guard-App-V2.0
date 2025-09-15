@@ -8,23 +8,27 @@ const initialState = {
   token: null,
   isRefreshing: false,
   sessionWarning: false,
+  autoRefreshEnabled: false,
   error: null,
 };
 
 const sessionSlice = createSlice({
-  name: "session",
-  initialState: {
-    token: null,
-    isRefreshing: false,
-    sessionWarning: false,
-    error: null,
-  },
+  name: "refreshSession",
+  initialState,
   reducers: {
-    setAccessToken: (s, a) => {
+		setAccessToken: (s, a) => {
       s.token = a.payload;
     },
     hideSessionWarning: (s) => {
       s.sessionWarning = false;
+    },
+    enableAutoRefresh: (s) => {
+      // ➕ вмикаємо
+      s.autoRefreshEnabled = true;
+    },
+    disableAutoRefresh: (s) => {
+      // - вимикаємо
+      s.autoRefreshEnabled = false;
     },
     resetSession: () => initialState,
   },
@@ -32,23 +36,28 @@ const sessionSlice = createSlice({
     b.addCase(showSessionWarning, (s) => {
       s.sessionWarning = true;
     });
-    b.addCase(refreshAccessTokenThunk.pending, (s) => {
+		b.addCase(refreshAccessTokenThunk.pending, (s) => {
       s.isRefreshing = true;
       s.error = null;
     });
-    b.addCase(refreshAccessTokenThunk.fulfilled, (s, a) => {
+		b.addCase(refreshAccessTokenThunk.fulfilled, (s, a) => {
       s.isRefreshing = false;
       s.token = a.payload;
-      s.sessionWarning = false;
+			s.sessionWarning = false;
     });
-    b.addCase(refreshAccessTokenThunk.rejected, (s, a) => {
+		b.addCase(refreshAccessTokenThunk.rejected, (s, a) => {
       s.isRefreshing = false;
-      s.error = a.payload || "Refresh failed";
+			s.error = a.payload || "Refresh failed";
     });
     b.addCase(logoutThunk.fulfilled, () => initialState);
   },
 });
 
-export const { setAccessToken, hideSessionWarning, resetSession } =
-  sessionSlice.actions;
+export const {
+  setAccessToken,
+  hideSessionWarning,
+  enableAutoRefresh,
+  disableAutoRefresh,
+  resetSession,
+} = sessionSlice.actions;
 export default sessionSlice.reducer;

@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { armSessionTimers, refreshAccessTokenThunk } from "../operations";
-import { selectSessionToken } from "../selectors";
+import { selectSessionToken, selectAutoRefreshEnabled } from "../selectors";
+import { setLoginisationToken } from "../../loginisation/slice"
 
 /**
  * Використовуй у кореневому App або в захищеному Layout:
@@ -10,7 +11,8 @@ import { selectSessionToken } from "../selectors";
  */
 export function useSessionLifecycle() {
   const dispatch = useDispatch();
-  const token = useSelector(selectSessionToken);
+	const token = useSelector(selectSessionToken);
+	const autoRefresh = useSelector(selectAutoRefreshEnabled);
 
   useEffect(() => {
     if (token) {
@@ -19,13 +21,18 @@ export function useSessionLifecycle() {
   }, [token, dispatch]);
 
   useEffect(() => {
-    // На mount — пробуємо тягнути новий access за наявності refresh-cookie
-    dispatch(refreshAccessTokenThunk())
-      .unwrap()
-      .then(() => dispatch(armSessionTimers()))
-      .catch(() => {
-        // якщо не вдалось — користувача перекине на логін через захист роутів
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (autoRefresh) {
+      // пробуємо витягнути новий access за наявності refresh-cookie
+			dispatch(refreshAccessTokenThunk())
+        .unwrap()
+        .then((newToken) => {
+          dispatch(setLoginisationToken(newToken)); // 🔑 синхронізуємо loginisation
+          dispatch(armSessionTimers());
+        })
+
+        .catch(() => {
+          /* якщо не вдалось — користувач лишається на екрані логіну */
+        });
+    }
+  }, [autoRefresh, dispatch]);
 }

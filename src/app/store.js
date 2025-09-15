@@ -30,7 +30,14 @@ const persistLoginConfig = {
   key: "loginisation",
   version: 1,
   storage,
-  whitelist: ["user", "token"], // збережи те, що потрібно з loginisationSlice
+  whitelist: ["user", "token"],
+};
+
+const persistSessionConfig = {
+  key: "refreshSession",
+  version: 1,
+  storage,
+  whitelist: ["autoRefreshEnabled"], // додай token якщо хочеш
 };
 
 const persistedRegistrationReducer = persistReducer(
@@ -42,13 +49,18 @@ const persistedLoginisationReducer = persistReducer(
   loginisationReducer
 );
 
+const persistedSessionReducer = persistReducer(
+  persistSessionConfig,
+  sessionReducer
+);
+
 export const store = configureStore({
   reducer: {
     registration: persistedRegistrationReducer,
     loginisation: persistedLoginisationReducer,
     logout: logoutReducer,
     resetPassword: resetPasswordReducer,
-    refreshSession: sessionReducer, // ← додано
+    refreshSession: persistedSessionReducer, // ← додано
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

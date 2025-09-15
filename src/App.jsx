@@ -1,7 +1,9 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useSessionLifecycle } from "./features/refreshSession/hooks/refreshSessionHook";
-import { selectIsAuthenticated } from "./features/refreshSession/selectors";
+import {
+  selectIsAuthenticated,
+} from "./features/loginisation/selectors";
 import SessionExtendModal from "./features/refreshSession/components/SessionExtendModal";
 
 import LoginisationPage from "./features/loginisation/LoginisationPage";
@@ -12,7 +14,7 @@ import ResetPasswordPage from "./features/resetPassword/ResetPasswordPage";
 
 export default function App() {
   useSessionLifecycle();
-  const isAuth = useSelector(selectIsAuthenticated);
+	const isAuth = useSelector(selectIsAuthenticated);
 
   return (
     <>
