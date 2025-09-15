@@ -1,20 +1,20 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { moneyGuardAPI } from "../../services/api";
+import { armSessionTimers } from "../refreshSession/operations";
+import { setAccessToken } from "../refreshSession/slice";
 
-// ✅ thunk для логіну
 export const loginThunk = createAsyncThunk(
   "auth/login",
   async (formData, thunkAPI) => {
     try {
-      // formData = { email, password }
       const res = await moneyGuardAPI.post("/auth/login", formData);
 
-      // бекенд повертає:
-      // {
-      //   status: 200,
-      //   message: 'Successfully logged in an user!',
-      //   data: { user, accessToken }
-      // }
+      // ✅ запускаємо таймер одразу після успішного логіну
+      thunkAPI.dispatch(armSessionTimers());
+
+      // ⬇️ зберегти accessToken і в refreshSession
+      thunkAPI.dispatch(setAccessToken(res.data.data.accessToken));
+
       return res.data.data; // → { user, accessToken }
     } catch (err) {
       return thunkAPI.rejectWithValue(

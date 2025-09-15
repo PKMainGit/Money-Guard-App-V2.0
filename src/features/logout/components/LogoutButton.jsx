@@ -10,10 +10,9 @@ export default function LogoutButton() {
   const { isLoading } = useSelector((state) => state.logout);
 
   const handleLogout = async () => {
-    const result = await dispatch(logoutThunk());
+    const result = await dispatch(logoutThunk(navigate));
     if (logoutThunk.fulfilled.match(result)) {
       toast.success("Ви успішно вийшли з акаунту");
-      navigate("/login");
     } else {
       toast.error(result.payload || "Помилка логауту");
     }
